@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <!-- Background -->
+  <rect width="800" height="400" fill="#f8f9fa" rx="5" ry="5"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#1A237E">Project Structure Works for All Research</text>
+  
+  <!-- Dividing line -->
+  <line x1="400" y1="50" x2="400" y2="370" stroke="#90A4AE" stroke-width="2" stroke-dasharray="5,5"/>
+  
+  <!-- Computational side header -->
+  <text x="200" y="70" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="#01579B">Computational Research</text>
+  
+  <!-- Wet lab side header -->
+  <text x="600" y="70" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="#004D40">Wet Lab Research</text>
+  
+  <!-- Computer icon -->
+  <rect x="160" y="80" width="80" height="60" rx="5" ry="5" fill="#E3F2FD" stroke="#2196F3" stroke-width="1.5"/>
+  <rect x="170" y="90" width="60" height="40" rx="2" ry="2" fill="#BBDEFB" stroke="#2196F3" stroke-width="1"/>
+  <rect x="185" y="135" width="30" height="5" rx="2" ry="2" fill="#BBDEFB" stroke="#2196F3" stroke-width="1"/>
+  
+  <!-- Lab flask icon -->
+  <path d="M570,100 L570,90 L630,90 L630,100 L610,140 Q600,160 590,140 Z" fill="#E0F2F1" stroke="#009688" stroke-width="1.5"/>
+  <ellipse cx="600" cy="95" rx="30" ry="5" fill="none" stroke="#009688" stroke-width="1.5"/>
+  <path d="M595,110 Q605,120 605,110" fill="none" stroke="#009688" stroke-width="1"/>
+  <path d="M590,120 Q600,130 610,120" fill="none" stroke="#009688" stroke-width="1"/>
+  
+  <!-- Computational directory structure -->
+  <rect x="80" y="170" width="240" height="180" rx="5" ry="5" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/>
+  
+  <!-- Wet lab directory structure -->
+  <rect x="480" y="170" width="240" height="180" rx="5" ry="5" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/>
+  
+  <!-- Computational folders -->
+  <rect x="100" y="190" width="200" height="30" rx="3" ry="3" fill="#E3F2FD" stroke="#2196F3" stroke-width="1.5"/>
+  <text x="120" y="210" font-family="monospace" font-size="14" fill="#0D47A1">📁 raw/</text>
+  <text x="260" y="210" font-family="Arial" font-size="12" fill="#0D47A1" text-anchor="end">Sequencing data</text>
+  
+  <rect x="100" y="230" width="200" height="30" rx="3" ry="3" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.5"/>
+  <text x="120" y="250" font-family="monospace" font-size="14" fill="#1B5E20">📁 src/</text>
+  <text x="260" y="250" font-family="Arial" font-size="12" fill="#1B5E20" text-anchor="end">Scripts, code</text>
+  
+  <rect x="100" y="270" width="200" height="30" rx="3" ry="3" fill="#FFF3E0" stroke="#FF9800" stroke-width="1.5"/>
+  <text x="120" y="290" font-family="monospace" font-size="14" fill="#E65100">📁 analysis/</text>
+  <text x="260" y="290" font-family="Arial" font-size="12" fill="#E65100" text-anchor="end">Results, figures</text>
+  
+  <rect x="100" y="310" width="200" height="30" rx="3" ry="3" fill="#F3E5F5" stroke="#9C27B0" stroke-width="1.5"/>
+  <text x="120" y="330" font-family="monospace" font-size="14" fill="#4A148C">📁 lib/</text>
+  <text x="260" y="330" font-family="Arial" font-size="12" fill="#4A148C" text-anchor="end">Reference data</text>
+  
+  <!-- Wet lab folders -->
+  <rect x="500" y="190" width="200" height="30" rx="3" ry="3" fill="#E3F2FD" stroke="#2196F3" stroke-width="1.5"/>
+  <text x="520" y="210" font-family="monospace" font-size="14" fill="#0D47A1">📁 raw/</text>
+  <text x="660" y="210" font-family="Arial" font-size="12" fill="#0D47A1" text-anchor="end">Gel images, readings</text>
+  
+  <rect x="500" y="230" width="200" height="30" rx="3" ry="3" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.5"/>
+  <text x="520" y="250" font-family="monospace" font-size="14" fill="#1B5E20">📁 src/</text>
+  <text x="660" y="250" font-family="Arial" font-size="12" fill="#1B5E20" text-anchor="end">Protocols, methods</text>
+  
+  <rect x="500" y="270" width="200" height="30" rx="3" ry="3" fill="#FFF3E0" stroke="#FF9800" stroke-width="1.5"/>
+  <text x="520" y="290" font-family="monospace" font-size="14" fill="#E65100">📁 analysis/</text>
+  <text x="660" y="290" font-family="Arial" font-size="12" fill="#E65100" text-anchor="end">Processed results</text>
+  
+  <rect x="500" y="310" width="200" height="30" rx="3" ry="3" fill="#F3E5F5" stroke="#9C27B0" stroke-width="1.5"/>
+  <text x="520" y="330" font-family="monospace" font-size="14" fill="#4A148C">📁 lib/</text>
+  <text x="660" y="330" font-family="Arial" font-size="12" fill="#4A148C" text-anchor="end">Primers, antibodies</text>
+  
+  <!-- Connecting lines to show equivalence -->
+  <line x1="300" y1="205" x2="500" y2="205" stroke="#2196F3" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="300" y1="245" x2="500" y2="245" stroke="#4CAF50" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="300" y1="285" x2="500" y2="285" stroke="#FF9800" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="300" y1="325" x2="500" y2="325" stroke="#9C27B0" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- Benefits section -->
+  <text x="400" y="370" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#1A237E">Same Benefits: Organization • Reproducibility • Transparency • Integrity</text>
+</svg>

@@ -1,0 +1,849 @@
+---
+title: "Research Integrity With Reproducible Bioinformatics"
+author: "Dan MacLean"
+format: 
+  revealjs:
+      css: custom.css
+from: markdown+emoji
+---
+
+## The Reality of Modern Research {.smaller}
+
+**We're all doing our best with limited time and many pressures**
+  
+  - Time Pressures
+    - Experimental demands keep growing
+    - Publication pressure is real
+    - Short-term contracts create urgency
+  - Oversight Pressures
+    - Increasing scrutiny of scientific methods
+    - Bad-faith in review process
+    - Need for transparency, reproducibility from funders
+
+::: {.notes}
+Research is fraught with all sorts of pressures, not least the work is hard, technical and involved. We also have weird contract structures that create unhelpful urgency and our output is judged and rewarded according to strange metrics like the Impact Factor and the H-index that are gameable and become targets, rather than metrics. 
+
+This environment creates a place where different interests conflict. An environment where there's a desperate need to get ahead faster than anyone else. And a temptation for some to pull back others when they can. In a few people there's also a temptation to take shortcuts and even create fradulent work.
+
+There then becomes anxiety within institutes and society about what we're doing and we get rightfully increased scrutiny of methods. Because science has a pervasive amateurism like lack of professional independent bodies and standards for producing work, scrutiny and review, and informal peer reviews, it means there is conflict between reviewers and writers for the same rewards and all sorts of gatekeeping so things get messy. 
+
+Messy at the level at which we perform it, and messy at the level at which it is assessed.  
+
+This talk is aimed at increasing the orderliness and accountability in your bioinformatics work. 
+
+
+The stuff Im going to tell you is just best practice; methods you can use to put yourself in the position of clarity, openness and effectiveness that will protect you from accusations of malpractice,  and protect you from the effects of malpractice by others. 
+
+And Im possibly extending the definition of bioinformatics here, Im not going to stick to just HPC or AI algorithms, Im going to include the sorts of data science that you do when you have any sorts of data, like stats tests and plotting. Im going to show you how to improve and become transparent and effective at all levels.
+:::
+
+
+## Most retractions are due to oddness in data spotted by third parties
+
+::::{.columns}
+::: {.column width="60%"}
+
+![Retraction Reasons](img/reasons_bar.png)
+:::
+
+
+::: {.column width="40%"}
+
+  - most no reason given, but driven by journal
+  - when given, mostly about data
+
+:::
+::::
+
+
+Data from [https://retractionwatch.com](https://retractionwatch.com)
+
+3497 retractions in titles with:
+
+<span style="line-height: 0.8 !important; font-size: 12px !important;">
+<code style="font-size: 12px !important; ">
+genom|genet|gene|bioinformat|bioinfo|molecular
+|proteom|metabolom|transcriptom|computational.*biolog|biolog.*computational|
+systems.*biolog|phylogen|sequenc</code>
+</span>
+
+::: {.notes}
+Let's have a quick look at a metric of scientific dis-integrity. Paper retractions. Here are stats from Retraction Watch. We can see in this selection of bioinformatics and genomics style journals that the main reasons for retraction are to do with data oddness, perhaps not always outright malpractice.
+:::
+
+## Scientific Fraud: A Reality Check
+
+**Most scientific misconduct isn't deliberate fraud, but:**
+
+  - Ignorance of Best Practice
+  - Poor documentation
+  - Non-reproducible methods
+  - Undocumented data processing
+  - Lost data
+
+
+::: {.notes}
+Most scientists aren't trying to commit fraud, but poor practice can and does make honest work look suspicious. When methods can't be reproduced or a data trail is broken, outsiders may question integrity. Bad faith reviewing can cause us issues we find it hard to deal with. Cheaters find this to be a convenient way to cover up deliberate data or workflow manipulations. 
+
+This means that you can't just work on the basis of 'im doing this honourably so I'll be fine and my good intentions will shine through'. Instead you need to take positive steps toward reporting and managing data and workflows. 
+
+This can be hard to hear, but sometimes you can be too busy to know how bad a job you're doing, you feel you don't have time to be expert at all aspects so the less flashy stuff gets de-prioritised but this habit has effects.   
+:::
+
+## Real world consequences
+
+  - Wasted resources
+  - Lost scientific insights
+  - Damaged reputations
+  - Paper retractions
+  - Reduced public trust
+  
+::: {.notes}
+These issues can include real world consequences in and beyond your daily work. Things like, wasted resources and missed findings and eventually reduced public trust at a high level and reputational damage at the personal level.  
+:::
+
+
+## Why This Matters To TSL
+
+**Many workers, many projects**
+
+  - High chance for accidental mistake to become an issue
+  - Excellent reputation comes with great responsibility
+  - Our mission is important - we mustn't jeopardise it
+  - Important to be open and clear
+  - TSL's 3:3:3 integrity process
+  
+::: {.notes}
+The issue isn't just something that concerns you, it is of great concern to TSL too.
+
+There are many scientists here, so many chances for this to blow up. Vigilance and integrity are a core philosophy in the lab. We must retain a spotless reputation to maintain scientific leadership position. Without confidence in output and culture here, there can be no leadership of the field and a lack of openness and clarity can devalue and reduce our outputs. So TSL's management have made the decision to include bioinformatics reporting and workflows as a specific item to be reviewed in the 3:3:3 process and is part of TSL policy.
+:::
+
+
+## Why make it policy?
+
+  1. Promotes transparency
+  2. Creates a culture of rigorous science
+  3. Creates a 'mistakes are ok' environment
+  3. Builds institutional trust
+  4. Prevents integrity issues before they arise
+  5. Ensures reproducibility
+  6. Openness is the best protection
+
+
+::: {.notes}
+The 3:3:3 process has multiple benefits beyond just catching malpractice. It's also preventative and educational, helping to establish good practices throughout the institute. Most importantly, it makes honest mistakes OK and means you don't have to be worried about unfair consequences of making them. The process help to protect you and the institute against bad actors, either in your lab or in the wider community. 
+:::
+
+
+## Aims
+
+**Give TSL scientists skills and tools**
+
+  - Encourage habits that protect your research
+  - Create systems that save time in the medium term and beyond
+  - Ensure your hard work gets the recognition it deserves
+  - Support each other in raising our collective standards
+
+:::{.notes}
+The main aim of my talk, then is to introduce you to the skills and tools you can use to protect yourself and your craft. More specifically Im going to show you how to maintain openness, speed yourself up, improve your outputs and show that any mistakes are genuine and provide you with a framework in which they can be easily and openly rectified. 
+:::
+
+
+
+## The data management challenge
+
+  - Raw data gets lost or corrupted
+  - File naming becomes inconsistent
+  - Multiple versions proliferate
+  - Metadata disconnected from data
+  - Untracked transformations
+  - Recovery impossible when needed
+  - Expensive disk space eaten up
+  - Data no-one is certain about becomes a blob (Chesterton's File?)
+
+::: {.notes}
+So let's look first at the actual practical problems at hand in day-to-day science. First data management.
+
+Without good management you end up with a kind of 'folk-data' situation, Person X's genome is referred to rather than a specific file on a filesystem. People send copies to each other ad hoc and you get subtly different versions of the file from accidental changes. Overtime you lose knowledge about the data - its metadata as it gets disconnected from it's original creator. 
+
+Further, raw data that can't be found or that lacks proper documentation cannot be verified during any review, including a 3:3:3 process. This creates integrity vulnerabilities even when the analysis itself is sound.
+
+The solution is relatively easy in principle, raw data itself must be kept sacrosanct, one item, one place, one record of metadata. This means structure in storage. 
+
+:::
+
+## TSL data management infrastructure
+
+:::: {.columns}
+
+:::{.column width="40%"}
+- **sequences.tsl.ac.uk**
+  - All DNA sequencing data
+  - Integrated metadata
+  - Direct HPC access
+  - ENA compatible
+:::
+
+:::{.column width="20%"}
+
+:::
+
+:::{.column width="40%"}
+- **images.tsl.ac.uk**
+  - Microscopy & image data
+  - Experiment documentation
+  - Searchable metadata
+  - Connected to Isilon storage
+:::
+
+::::
+
+::: {.notes}
+TSL helps you with data management of most types of large data that we generate, including CryoEm stuff which is a very nearly released site. These aren't just storage sites but complete data management systems that preserve both the data and its provenance information. And give it just one place to live on our storage. 
+
+The bioinformatics team don't do this for raw proteomics data. As there's a dedicated proteomics team who control that.
+
+Vital to this is to take it seriously, use it properly and fill in the fields as fully and accurately as you can. 
+
+Its TSL data management policy that you should upload your data to these when you get it, not at the end of the project. And to take the naming of things seriously. We have had issues where people have decided to name projects after themselves and write cute stuff like 'my data and things'. Of course, this isnt helpful nor does it take data management seriously in the way a professional should.
+:::
+
+
+## The bioinformatics challenge
+
+  - Difficult to assess
+  - Complex computational pipelines
+  - Multiple processing steps
+  - Parameter choices matter
+  - Software versions change results
+  - "Black box" appearance to non-specialists
+  - One off scripts / command-lines
+  - Badly reported
+
+::: {.notes}
+After the challenge of managing data, is the challenge provided by doing bioinformatics and tools we use. This is not insignificant, either. The pipelines we create with multiple programs and parameter choices can be long and involved and the number of parameter combinations that can affect the results can be huge. They also generate data of their own that needs to go into other tools or for further analysis. 
+
+Typically to do these people sit at the computer typing in many command lines or re-running a script with slightly different inputs, to a degree they micro-manage the pipelines. 
+
+This usually means the flow through the process and the choices made aren't recorded well. And here is the opportunity for criticism and malpractice.
+
+:::
+
+
+## The answer is 'connection' and 'automation'
+
+  - We must connect:
+    - raw data -> process -> final figure
+  - We must automate:
+    - define rules for a computer to follow on our behalf
+
+::: {.notes}
+The answer to this is 'connection' and 'automation'. Making sure we're explicit somewhere about how _every_ piece of data is being handled and letting a computer take over the running of the programs. And the solutions Im going to show you are solutions for this.
+:::
+
+
+
+
+
+## Project Oriented Directory Structure (PODS)
+
+:::: {.columns}
+
+:::{.column width="50%"}
+```{.bash}
+- project_name/
+  - raw/
+    reads.fq
+  - src/
+    count_snps.py
+  - lib/
+    ref_genome.fa
+  - analysis/
+    001_estimate_coverage.Rmd
+    002_plot_over_genome.Rmd
+  - workflow/
+  - notebooks/
+  - environment.yml
+  - README.md
+```
+:::
+
+:::{.column width="50%"}
+  - one place for everything
+  - similar files kept together
+  - all paths are relative to top folder (easy to find)
+  - all outputs are ordered
+  - very extensible
+:::
+  
+::::
+
+::: {.notes}
+The first tool I want to show you, is the Project Oriented Directory Structure. Or folder structure. This is a simple and effective way to tie together inputs and outputs in a project and keep track of what you've been doing. You can see a simple version here, this is a tree style diagram of a project with a raw folder for raw data containing reads, a src folder for helper code, a lib folder for external files that you probably need and got from public sources, like reference genomes, an analysis folder for the specific computational tasks. 
+
+The advantage of these is it keeps everything in one place, it keeps everything together and it completely satisfies our requirement of being 'connected' because its really easy to refer to everything in that context, so our workflows can be explicit about what they're using. We can say 'file x in lib' Its like a good lab notebook, which already try to compartmentalize this information - the project structure just makes it explicit and easier to navigate, especially for others reviewing the work. Recall the most common reviewer of your work is yourself 12 months down the line when you've forgotten what you've been doing. The first beneficiary will be you.
+
+This sort of structure is very widespread, every bioinformatician worth their salt has used something like this, its been around for decades, it is inherited from practice in software engineering, software packages use something similar. It's not even right to call it a tool - its a habit and a process - but this alone can massively increase the clarity and connectedness of your projects. It's the structure I recommend for all bioinformatics projects and if you ever receive an analysis from anyone on my team, you'll recognise the layout.
+
+:::
+
+
+## PODS for wet-lab
+
+:::: {.columns}
+
+:::{.column width="50%"}
+```{.bash}
+- project_name/
+  - raw/
+    cell_counts.csv
+    plasmid_seq.ab1
+    plasmid_seq.fa
+  - images/
+    leica.jpg
+  - analysis/
+    001_data_cleaning.xlsx
+    002_ttests.xlsx
+  - presentations
+  - README.md
+```
+:::
+
+::: {.column width="50%"}
+  - Works for pretty much any sort of project 
+:::
+
+::::
+
+:::{.notes}
+Structured project directories don't only apply to computational work. In reality, all research benefits from organized structures.
+
+For wet lab research, the same principles apply and mixed wet/dry projects especially benefit from consistent structure where experimental results feed directly into computational analysis with clear provenance.
+
+Many reproducibility issues stem from confusion about which raw data connects to which final figure and how - this structure prevents those problems, regardless of research type.
+:::
+
+
+
+
+# Workflow managers for HPC
+
+::: {.notes}
+Let's look at actually connecting things up with a tool called a workflow manager, these work for any project, they'll run on your laptop, but really their great strength is for managing work with an HPC component, so this first bit is for those working on HPC. I've stressed how important it is to connect things up explicitly and not with just your memory and a set of rough scripts. That's because analyses get involved and complicated. I'd like to show you with this print out, just how complicated.
+
+This is the first iteration of the lichen analysis that I did for Klara Scharnagl a few years ago now. Just note how many objects moving into how many programs there are and consider the load of having to manage that when something goes wrong, or you have to re-do it because some data changed, or you want to try new parameters. Then think about doing it under time pressure because a review deadline is pending. 
+
+And those of you who do some HPC but think, well my analysis isn't that complex, I challenge you to draw it out in this way first of all. The complexity will be greater than you think. And also, its probably not that complicated - yet. All projects are subject to function creep. 
+
+Workflow managers are the tool created to solve the problem of workflows. 
+:::
+
+## Why bother with workflow managers?
+
+  - Understand the whole pipeline
+  - Automatic restarts
+  - Reproducible analysis
+  - Tight version control
+  - Parameter tracking
+  - Complete execution history
+  - Iterative construction  
+
+::: {.notes}
+Workflow managers address each of the vulnerability points that can lead to bad reporting and poor productivity and useability. They create a complete record of what was done by describing the whole pipeline from start to finish. Using variables and data structures means you don't have to slavishly create the links for each file, you can declare the patterns and it will work it out. It can restart any bits of the workflow that failed very easily, without the headache of management this normally takes.  Also it can grow as your work does, you don't need to know the end of the analysis, you can add steps as you go. There are a few workflow managers, but the one I recommend is Snakemake. 
+
+:::
+
+## Why Snakemake?
+
+  - Python-based (familiar to many)
+  - Well-documented
+  - Strong community
+  - Handles complex dependencies
+  - Easy rule-based structure
+  - Shareable
+
+::: {.notes}
+And this is because it has light declarative syntax that makes sense, it's just a subset of Python and you can incorporate that in directly. It also has excellent documentation and a good community. And it plays nicely with our HPC Slurm setup. So the intellectual effort of getting it working is very low for most bioinformaticians with HPC experience.
+:::
+
+## Snakemake basics
+
+```python
+rule align_reads:
+    input:
+        genome = "data/genome.fa",
+        reads = "data/sample_{sample}.fastq"
+    output: "results/{sample}.bam"
+    shell:
+        '''bowtie2 {params.extra} -x {input.genome} -U {input.reads} |
+        samtools view -Sb - > {output} 2> {log}'''
+```
+
+::: {.notes}
+A snakemake workflow looks like this - it's just a text file with a load of rules for tasks. Here's an example for aligning some reads. A rule needs an input an output and the command for running the job. Thats what we see here. bits in brackets are variable names so this rule can be adapted to many different input samples. 
+
+:::
+
+## Automatic dependency between tasks
+
+```python
+rule align_reads:
+    input:
+        genome = "data/genome.fa",
+        reads = "data/sample_{sample}.fastq"
+    output: "results/{sample}.bam"
+    shell: '''bowtie2 -x {input.genome} -U {input.reads} > {output}'''
+
+# Second rule depends on first rule's output
+rule call_variants:
+    input:
+        bam = "results/{sample}.bam",
+        ref = "data/genome.fa"
+    output: "variants/{sample}.vcf"
+    shell: '''bcftools call -mv > {output}'''
+```
+
+::: {.notes}
+And rules link up to each other logically through the matching input and output. Here the call_variant input matches the output of the align step. So snakemake knows the dependency and calls the jobs in order.
+
+And the rules can include more information for things like job or tool parameters that can be specified individually by rule. 
+:::
+
+## Workflow visualization
+
+:::: {.columns}
+
+:::{.column width="100%"}
+![](img/snakemake_dag.svg)
+:::
+
+::::
+
+::: {.notes}
+Snakemake can visualize the workflow as a directed acyclic graph (DAG), making it easy to see how all steps connect. This can helps researchers understand their workflow and is invaluable during reviews to trace how raw data generates the final output data or becomes a figure
+:::
+
+## Snakemake manages changes
+
+**Snakemake automatically:**
+
+  - Detects dependencies
+  - Creates directed workflow graph
+  - Executes in correct order
+  - Reruns only what's necessary
+  - Documents every step
+
+
+::: {.notes}
+The major productivity boost comes from this automatic dependency detection. It ensures that if a researcher changes alignment parameters, Snakemake will know to rerun both the alignment AND the variant calling. This is crucial for reproducibility because it ensures the complete chain of analysis is done and that it is properly documented and executed. It's this clear dependency trail that makes it useful as a productivity tool and as a documentation tool.
+
+:::
+
+
+## Versioning and provenance tracking
+
+**Specify a controlled software set**
+
+```python
+    conda: "envs/alignment_programs.yaml"
+    singularity: "simg/alignment_programs.sif"
+```
+
+::: {.notes}
+Snakemake can be configured to track everything about an analysis. The conda directive ensures software versions are fixed and documented. It makes using containers with known software versions easy too
+:::
+
+## Modularity for complex workflows
+
+**Break complex workflows into modules**
+
+```python
+# main Snakefile
+include: "rules/common.smk"
+include: "rules/align.smk"
+include: "rules/variants.smk"
+include: "rules/figures.smk"
+```
+
+::: {.notes}
+
+Snakemake is modular, so you can import existing workflows into new ones, for labs this is useful as well as you can develop shared standard operating procedures for parts of analysis. People are always repeating existing work in bioinformatics and we can avoid this. Modularity also lets projects become massive without incurring a greater cognitive load on the developer.
+
+:::
+
+
+## Snakemake Summary
+
+  - Workflow managers are best practice
+  - Solve reviewing and recording issues
+  - Solve productivity issues
+  - Snakemake is the best one to use
+  
+::: {.notes}
+So snakemake is good for you, your lab and your reputation, and I advise you to start using it immediately, if you're not already.
+:::
+
+# Reporting (almost) EVERYTHING else
+*maybe not Southern blots
+
+::: {.notes}
+Snakemake deals with bigger workflows, the big picture. I think of it as being involved in doing the heavy lifting of research because often the HPC side of work is a bit more like data generation than data analysis. Because what these pipelines reduce to is a file or set of files of numbers that are the bits that need to be interpreted or analysed closely by a human researcher.
+
+From here things are just the same as any lab analysis where you've generated data and need to work on it. Despite the hardware you've just thrown at it, that's where the science begins. And of course that bit needs to have data connected to outputs and the workflow of that intellectual bit needs to be recorded as well. 
+
+:::
+
+
+
+## The spreadsheet to figure habit
+
+::::{.columns}
+:::{.column width="100%"}
+  - Only the figure is presented
+  - Data not seen
+  - No Link!
+:::
+::::
+::::{.columns}
+:::{.column width="50%"}
+  ![Excel sheet](img/worksheet.png) 
+:::
+:::{.column width="6%"}
+ 👉🤷🏻‍♀️😩
+:::
+:::{.column width="44%"}
+  ![Bar Chart](img/bar_chart.png)
+:::
+::::
+
+::: {.notes}
+The worst most basic case of data reporting looks like this, there's some data from an assay or a machine or at the end of a pipline and the resulting figure. The analysis are done probably with some point and click tool with no recording of the process or thoughts of the researcher.  Data if presented are sometimes buried in supplemental information but no-one can see what was done to the data, by the researcher like summaries or the assumptions, or things like how the bars are calculated. This is an issue even when you don't use a bad render like a bar chart, its similar when you use dot based plots or box plots. 
+:::
+
+## The spreadsheet to figure habit
+
+:::: {.columns}
+::: {.column width="50%"}
+  ![Bar Chart](img/bar_chart.png)
+:::
+::: {.column width="50%"}
+  * `results: Student's t-test, p < 0.01`
+  * `methods: stats done in Genstat vx.x.x`
+:::
+::::
+
+::: {.notes}
+
+The reporting of any stats looks like this, which is incomplete. And in this combination we get the weakness of someone being able to claim your work is flawed unfairly or the chance for undetectable mistakes again for the unscrupulous to cheat.
+
+The problem is there's no connection here between the raw data and the figure we ended up with. We couldn't reasonably reproduce this. Even with very detailed 'instructions' its hard to get the same. Usually papers are poor in this respect. 
+
+And it's here that the biggest and most frequently committed mistake of data analysis in TSL science happens, which is the over-estimation or misrepresentation of the sample size. Often this results in a form of inadvertent p-hacking and increased false positive results in our research. 
+
+:::
+
+# Literate Computation
+
+**From data to figure in a direct way**
+
+::: {.notes}
+And the solution to this, for coders and non-coders is a practice called literate Computation or Literate programming. It's a mix between a lab-book and a computer script and it's completely do-able by everyone now, as even for those who have decided not to learn how to code quite yet, the code you need can very often be generated by AI without violating any of our scientific principles and can in fact aid them.
+:::
+
+
+## What is Literate computation?
+
+
+::::{.columns}
+:::{.column width="50%"}
+  - Documentation + short code in one document
+  - Human-readable explanation
+  - Machine-executable code blocks
+  - Results embedded in the narrative
+  - Complete record of thought process
+  - Justifies statistical choices
+:::
+:::{.column width="50%"}
+![](img/markdownchunk.png)
+:::
+::::
+
+::: {.notes}
+Literate computation is like a lab-book entry with the analysis merged in. You write in your favoured or institute specified natural language, saying what your assumptions are, any caveats or things to note in the data as per a normal lab book and you walk yourself through the analysis process, injecting your analysis code at the appropriate point. You can write it in RStudio like on the left in the figures 
+
+When you've done that you can hit a button and the two are merged, the code is run and it's results appear in the document like on the right. 
+
+You get a complete reproducible record. 
+:::
+
+## Point-and-Click vs Literate
+:::: {.columns style="font-size: 70%;"}
+
+:::{.column width="50%"}
+
+**Point-and-click**
+
+  - Manual steps not recorded
+  - Accidental clicks change results
+  - No record of parameter choices
+  - Figure styles inconsistent
+  - Impossible to audit or reproduce
+  - "I'll just do it again" syndrome
+:::
+
+:::{.column width="50%"}
+**Literate computation**
+
+  - Every step documented
+  - Code is explicit and checkable for 'errors'
+  - Statistical choices recorded
+  - Consistent, reproducible figures
+  - Full audit trail for review
+  - "It just works again" reality
+:::
+::::
+
+::: {.notes}
+This is a key thing for your recording and reviewing, you might make a great figure, but have no record of exactly how you made it. If asked to reproduce it later (or if a reviewer questions it) or you need to change it, you have to remember and manually repeat every mouse click and menu selection. In contrast, literate computation captures the exact process, making reproduction trivial, less effortful and errors far less likely.  mouse clicks are ephemeral while code is permanent and verifiable.
+:::
+
+
+## Why it matters for the 3:3:3 process
+
+  - Creates an **auditable** record of analysis
+  - **Captures reasoning** behind parameter choices
+  - Makes **assumptions explicit**
+  - Connects **figures directly to source data**
+  - Enables **review** of complete analytical chain
+  - Provides **documentation** and context automatically
+
+::: {.notes}
+So literate computation directly addresses many of the concerns in scientific integrity. By embedding explanation with code, researchers document their decisions and make their analytical process transparent. This makes reviewing and sharing it more effective, as reviewers can see not just what was done but why choices were made.
+:::
+
+## So you may be thinking - Not Me... 
+
+:::: {.columns}
+:::{.column width="60%"}
+  - "I'm not a computational person"
+  - "No time to learn coding"
+  - "Need results now, not later"
+  - "Short-term contract pressure"
+  - "Publication scramble comes first"
+:::
+
+:::{.column width="40%"}
+![](img/no-thanks-were-too-busy1.jpg)
+:::
+
+::::
+
+::: {.notes}
+You might be thinking that this is just for showy computer people who can already do this sort of stuff. That you've enough to do and anyway you couldn't possibly learn this as you're not that sort of person.  These are valid thoughts and feelings, but they're not actually rooted in any facts. There's no such thing as a non-computational person, coding is just another skill that anyone motivated can learn. And it is harder for some than others, but that's much more to do with prior experience rather than individual suitability. 
+
+And the time and productivity related concerns are fair too, but experience will show you that not working in this reproducible and defensive way is a false economy. While you might not get called out by bad faith reviewers very often, you will very often have to repeat or re-configure a piece of work or re-implement something very similar, most usually when you're writing up and moving on so are stressed out of your mind anyway. The literate computation can really help you with those frequent and mundane aspects.
+
+:::
+
+
+## Modern solutions: AI-assisted (vibe) coding
+
+  - AI tools lower the coding barrier
+  - ChatGPT/Claude can:
+    - Explain code concepts
+    - Generate analysis code
+    - Debug your attempts
+    - Convert Excel logic to R/Python
+
+
+
+::: {.notes}
+
+How big is the barrier to using these if you don't code at all. Not very any more. AIs are excellent natural language to code translators, so you can make use of them. And it's not cheating because you're going to present the whole code and because you're going to use it for plots and summaries you can sanity check the code through those visual outputs. With a little knowledge you can take it further. Note that the AI won't be doing the analysis, it'll just be translating your analysis given verbally into a piece of code. Which, frankly is all that I'd do if you came to me and asked me to write the code for you.
+
+Let's look at a few tips on how to do this well.
+
+:::
+
+## Example prompt to AI assistant 
+
+````
+"I have an Excel file with gene expression data from control and 
+treatment groups. Column A has gene IDs, columns B-D are control 
+replicate measurement, E-G are treatment replicate measurements. 
+All replicates are independent biological replicates
+
+I've pasted the first few rows and headers. 
+
+Help me write R code to put into a document in `analysis/0001_explore.Rmd`. The R code must:
+
+  1. Import this file:  `data/quant_pcr.xlsx`
+  2. Calculate mean and Standard Deviation for each group
+  3. Perform a two-sample unpaired t-test of treatment vs control on all groups
+  4. Record the p-value for each group
+  5. Create a volcano plot for each group
+  
+Volcano Plots - are a dot plot based representation of data with the log of the p-value on the y-axis and the log of the ratio of expression values on the x-axis. 
+````
+
+::: {.notes}
+
+Here we have a setup prompt for a new AI session for generating a plot. Its really important to set the boundaries and expectations for your interaction to get these to work well.
+
+Treat your AI like a new very patient undergrad and give it as much information as it needs. 
+
+Here you can see I start off clearly explaining the data and what I want in quite detailed terms. It won't just get it, and being explicit about what you want will help you design your analysis properly. The text can also be recycled into the document you're writing as it's what you plan to do.
+:::
+
+## Example prompt to AI assistant
+
+````
+ALWAYS:
+  - Go step by step, I need to check this in my R markdown slowly
+  - Wait for me to ask you to proceed to the next step
+  - Use `ggplot` and `tidyverse` code over others
+  - Be brief and answer only the question asked - it is not helpful to make many suggestions.
+  - Address me as sir. 
+NEVER:
+  - Suggest to install packages beyond these and base until explicitly asked
+  - Suggest any statistical tests unless explicitly instructed
+  - Write the whole document, just the next code section - I will be writing more in my Rmarkdown than you will see
+  - Tell me Im right or that that's a great suggestion
+````
+
+::: {.notes}
+Then I tell it how I expect it to act. These things have a tendency to run away and give you far more than is ever useful, so you should reign it in with your expectations. A lot of them allow you to upload a file of this sort of stuff so it's always got the basic instructions. 
+
+Note again that it won't get what you want from it unless you are very explicit, so be controlling. I also restrict it as to what packages it can use, otherwise I end up installing all sorts of stuff that's no good. 
+
+I've also never seen good statistical test suggestions, so don't let it make those
+
+- remember you're responsible for the intellectual direction, it's just there to turn them into code, so don't let it think for you.
+
+But with something like that you can start to iterate on the code you need for your analysis and plot. 
+
+And I think that's something every scientist can do. Literate computation with Generative AI is a very powerful data analysis tool. 
+
+:::
+
+
+# Summary
+
+::: {.notes}
+Those are all the tools I wanted to show you, and do cover the whole data life-cycle of what we do with bioinformatics and data analysis. 
+:::
+
+
+## Tools for maintaining data -> figure connection
+
+  1. Raw data deposition in local repositories
+  2. Project Oriented Directory Structure for organising work
+  3. Snakemake for HPC/connected workflows
+  4. Literate computation for figure generation
+
+
+
+::: {.notes}
+Summarised these are the core tools you'll need to be using to keep on top of this. Remember I said the key was connection. Putting your new data in your local database gives it a single place to live, you can use snakemake to completely record the operations you did on it through your workflow, you can show the intellectual analysis decisions and plotting record through literate computation and you can organise it really well through the explicit, sensible, adaptable project oriented directory structure.
+:::
+
+## 3:3:3 reviewing
+
+**Evidence Chain Scale**
+
+  - Three levels 
+    1. Disconnected - Critical gaps exist between presented data and reported findings
+    2. Partially Connected - Some linkages established but important connections missing
+    3. Fully Connected - Clear, substantiated pathway from data collection to final figures
+
+Represent the level of connection the reviewer can see between the raw data and the work
+
+:::{.notes}
+At some point someone in this room is going to get their work reviewed at 3:3:3 and if it's bioinformatics and I'm not directly involved already, I'll be reviewing it using this scheme.
+
+It's called the Evidence Chain Scale and it is all about the connection between the raw data and the output. It isn't about whether I think the analysis is right or wrong, that's a different issue, just about whether someone could hide something or could be unfairly accused. 
+:::
+
+## What should a line-manager see
+
+```
+- project_name/
+  - raw/
+    reads.fq
+  - src/
+    count_snps.py
+  - lib/
+    tools.def
+    ref_genome.fa
+  - analysis/
+    001_estimate_coverage.Rmd
+    002_plot_over_genome.Rmd
+  - workflow/
+    aln.smk
+  - simg/
+    tools.sif
+  - README.md
+```
+
+
+::: {.notes}
+Many of us have to line-manage these sorts of projects, even if its just for a summer student, so when its your responsiblity to make sure someone is adhering to best practice, what should we expect to see. 
+
+We'd have the basic project structure, with minimally an `analysis` folder in which we can see the literate compute documents, code and text in them, I ask to see these for all analyses, not power points of highlights.
+
+You don't need to read the code line for line but the written part of the document should make sense about the analysis. The files should have chronological ordering, as they're more like a lab book entry frozen in time than a finished figure. 
+
+If you need to re-do something that was in number one but you're now at number 10, put it in number 10 and say what you're doing.  
+
+Raw data should be linked in raw, sometimes from the path on the HPC. Then for larger stuff workflows should be in the .smk files, and all scripts used in src. Any lists of software for the bigger stuff should be in the special simg or .def files.  
+
+
+Looking for the structure and the proper links and ordering, and reading the text really helps you make sure the person youre managing is on the good track.
+:::
+
+
+#  Support and Resources
+
+::: {.notes}
+Last then, how is my team going to help you transition into this new way of working?
+:::
+
+## How we'll help
+
+  - Training workshops
+  - Template repositories
+  - Drop-in clinics
+  - One-on-one consultations
+  - Documentation and examples
+  
+::: {.notes}
+We've already started holding training workshops and drop ins for snakemake and literate computation and related skills, and there are templates for workflows in the relevant HPC folders for your use. 
+
+We always have one-on-one so if you need to drop by and ask when you get stuck that's great. 
+
+We also have a lot of documentation on our bionformatics blog that you can access at anytime. Our normal data science courses are great primers too, for learning what you need to know as background for talking to AIs.
+:::
+
+
+## Resources
+
+::: {.custom-list}
+  - How To Make PODS
+    * https://github.com/TeamMacLean/creating_and_running_projects
+  - Snakemake Tutorial
+    * https://bioinformatics.tsl.ac.uk/posts/snakemake-tutorial/
+  - Snakemake Template
+    * https://bioinformatics.tsl.ac.uk/posts/a-downloadable-template-for-snakemake-projects/
+  - Literate Computation
+    * https://danmaclean.github.io/data_science_tsl/literacy.html
+  - **sequences.tsl.ac.uk**
+    * https://sequences.tsl.ac.uk
+  - **images.tsl.ac.uk User Guide**
+    * https://images.tsl.ac.uk
+:::
+
+
+::: {.notes}
+Here are the links to the most pertinent documentation and tools.
+:::

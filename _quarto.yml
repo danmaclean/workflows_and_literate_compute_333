@@ -1,0 +1,19 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Scientific Integrity in Bioinformatics"
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com
+
+format:
+  revealjs:
+    theme: simple
+    footer: "The Sainsbury Laboratory | 3:3:3 Scientific Integrity in Bioinformatics"
+    slide-number: true
+    show-slide-number: all
+    highlight-style: github
+    incremental: false
