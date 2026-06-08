@@ -21,6 +21,9 @@ from: markdown+emoji
     - Need for transparency, reproducibility from funders
 
 ::: {.notes}
+
+This talk is built from TSLs integrity point of view, and it emphasises that as a reason to adopt its advice. But there is another reason why the ideas here are good - because for a little upfront time investment you get quicker working, better scalability and better re-doability. Without the integrity bit, these are all just best practice for anyone doing non-trivial work.
+
 Research is fraught with all sorts of pressures, not least the work is hard, technical and involved. We also have weird contract structures that create unhelpful urgency and our output is judged and rewarded according to strange metrics like the Impact Factor and the H-index that are gameable and become targets, rather than metrics. 
 
 This environment creates a place where different interests conflict. An environment where there's a desperate need to get ahead faster than anyone else. And a temptation for some to pull back others when they can. In a few people there's also a temptation to take shortcuts and even create fradulent work.
@@ -200,13 +203,13 @@ The solution is relatively easy in principle, raw data itself must be kept sacro
 ::::
 
 ::: {.notes}
-TSL helps you with data management of most types of large data that we generate, including CryoEm stuff which is a very nearly released site. These aren't just storage sites but complete data management systems that preserve both the data and its provenance information. And give it just one place to live on our storage. 
+TSL helps you with data management of most types of large data that we generate, there's also one for CryoEm stuff which isn't as relevant to everyone yet. These aren't just storage sites but complete data management systems that preserve both the data and its provenance information. And give it just one place to live on our storage.
 
 The bioinformatics team don't do this for raw proteomics data. As there's a dedicated proteomics team who control that.
 
-Vital to this is to take it seriously, use it properly and fill in the fields as fully and accurately as you can. 
+You'll have heard this if you've done the HPC induction. Its TSL data management policy that you should upload your data to these when you get it, not at the end of the project. For your lab and future you's sake it's important to take it seriously, use it properly and fill in the fields as fully and accurately as you can.
 
-Its TSL data management policy that you should upload your data to these when you get it, not at the end of the project. And to take the naming of things seriously. We have had issues where people have decided to name projects after themselves and write cute stuff like 'my data and things'. Of course, this isnt helpful nor does it take data management seriously in the way a professional should.
+We have had issues where people have decided to name projects after themselves and write cute stuff like 'my data and things'. Of course, this isnt helpful nor does it take data management seriously in the way a professional should.
 :::
 
 
@@ -222,11 +225,11 @@ Its TSL data management policy that you should upload your data to these when yo
   - Badly reported
 
 ::: {.notes}
-After the challenge of managing data, is the challenge provided by doing bioinformatics and tools we use. This is not insignificant, either. The pipelines we create with multiple programs and parameter choices can be long and involved and the number of parameter combinations that can affect the results can be huge. They also generate data of their own that needs to go into other tools or for further analysis. 
+After the challenge of managing data, is the challenge provided by doing bioinformatics and running the tools we use. This is not insignificant, either. The pipelines we create with multiple programs and parameter choices can be long and involved and the number of parameter combinations that can affect the results can be huge. They also generate data of their own that needs to go into other tools or for further analysis.
 
 Typically to do these people sit at the computer typing in many command lines or re-running a script with slightly different inputs, to a degree they micro-manage the pipelines. 
 
-This usually means the flow through the process and the choices made aren't recorded well. And here is the opportunity for criticism and malpractice.
+This usually means the flow through the process and the choices made aren't recorded well. And here is the opportunity for criticism and malpractice. And here is where the headaches come when you have to re-do something.
 
 :::
 
@@ -239,7 +242,7 @@ This usually means the flow through the process and the choices made aren't reco
     - define rules for a computer to follow on our behalf
 
 ::: {.notes}
-The answer to this is 'connection' and 'automation'. Making sure we're explicit somewhere about how _every_ piece of data is being handled and letting a computer take over the running of the programs. And the solutions Im going to show you are solutions for this.
+The answer to this is 'connection' and 'automation'. Making sure we're explicit somewhere about how _every_ piece of data is being handled and letting a computer take over the running of the programs. And the ideas Im going to show you are solutions for this that last over long periods and  across projects and users.
 :::
 
 
@@ -280,11 +283,11 @@ The answer to this is 'connection' and 'automation'. Making sure we're explicit 
 ::::
 
 ::: {.notes}
-The first tool I want to show you, is the Project Oriented Directory Structure. Or folder structure. This is a simple and effective way to tie together inputs and outputs in a project and keep track of what you've been doing. You can see a simple version here, this is a tree style diagram of a project with a raw folder for raw data containing reads, a src folder for helper code, a lib folder for external files that you probably need and got from public sources, like reference genomes, an analysis folder for the specific computational tasks. 
+The first tool I want to show you, is the Project Oriented Directory Structure. Or folder structure.  This is a simple and effective way to tie together inputs and outputs in a project and keep track of what you've been doing. You can see a version here, this is a tree style diagram of a project. Note how explicit and structured it is. Everything tells you what it is. There's a raw folder for raw data containing reads, a src (source code) folder for helper code, a lib (library( folder for external files that you probably need and got from public sources, like reference genomes, and an analysis folder for the specific computational tasks that you're doing.
 
-The advantage of these is it keeps everything in one place, it keeps everything together and it completely satisfies our requirement of being 'connected' because its really easy to refer to everything in that context, so our workflows can be explicit about what they're using. We can say 'file x in lib' Its like a good lab notebook, which already try to compartmentalize this information - the project structure just makes it explicit and easier to navigate, especially for others reviewing the work. Recall the most common reviewer of your work is yourself 12 months down the line when you've forgotten what you've been doing. The first beneficiary will be you.
+The advantage of these is it keeps everything in one place, it keeps everything together and it completely satisfies our requirement of being 'connected' because its really easy to refer to everything in the context of that folder, so our workflows can be explicit about what they're using. We can say 'file x in lib' Its like a good lab notebook, which already try to compartmentalize this information - the project structure just makes it explicit and easier to navigate, especially for others reviewing the work. Recall the most common reviewer of your work is yourself 12 months down the line when you've forgotten what you've been doing. The first beneficiary will be you.
 
-This sort of structure is very widespread, every bioinformatician worth their salt has used something like this, its been around for decades, it is inherited from practice in software engineering, software packages use something similar. It's not even right to call it a tool - its a habit and a process - but this alone can massively increase the clarity and connectedness of your projects. It's the structure I recommend for all bioinformatics projects and if you ever receive an analysis from anyone on my team, you'll recognise the layout.
+This sort of structure is very widespread, every bioinformatician worth their salt has used something like this, its been around for decades, it is inherited from practice in software engineering, software packages use something similar. It's not even right to call it a tool - its a habit and a process - but this alone can massively increase the clarity and connectedness of your projects. It's the structure I recommend for all bioinformatics projects and if you ever receive an analysis from anyone on my team, you'll recognise the layout. This is the crucial bit for group leaders and those of us managing any more junior colleague too, you should expect to see something connected like this when you receive work from them. Not having this is like not having a lab book.
 
 :::
 
@@ -317,11 +320,11 @@ This sort of structure is very widespread, every bioinformatician worth their sa
 ::::
 
 :::{.notes}
-Structured project directories don't only apply to computational work. In reality, all research benefits from organized structures.
+This is apparent when you consider doing bioinformatics on data straight from the lab. These structured project directories don't only apply to computational work. In reality, all research benefits from organized structures.
 
 For wet lab research, the same principles apply and mixed wet/dry projects especially benefit from consistent structure where experimental results feed directly into computational analysis with clear provenance.
 
-Many reproducibility issues stem from confusion about which raw data connects to which final figure and how - this structure prevents those problems, regardless of research type.
+Many reproducibility issues stem from confusion about which raw data connects to which final figure and how - this structure prevents those problems. You should really use this structure even if you're bioinformatics aims are minimal and you're doing something basic in
 :::
 
 
@@ -330,13 +333,13 @@ Many reproducibility issues stem from confusion about which raw data connects to
 # Workflow managers for HPC
 
 ::: {.notes}
-Let's look at actually connecting things up with a tool called a workflow manager, these work for any project, they'll run on your laptop, but really their great strength is for managing work with an HPC component, so this first bit is for those working on HPC. I've stressed how important it is to connect things up explicitly and not with just your memory and a set of rough scripts. That's because analyses get involved and complicated. I'd like to show you with this print out, just how complicated.
+Let's look at how big things can get and why taking time to automate and make those connections is a time saver. In bioinformatics workflows, data comes from some source, gets run in tools and scripts, generates more data, flows into other programs ad nauseam.
 
-This is the first iteration of the lichen analysis that I did for Klara Scharnagl a few years ago now. Just note how many objects moving into how many programs there are and consider the load of having to manage that when something goes wrong, or you have to re-do it because some data changed, or you want to try new parameters. Then think about doing it under time pressure because a review deadline is pending. 
+This is the first iteration of the lichen metagenome analysis that Camille Puginier works on now that I did for Klara Scharnagl at the onset of that project. Each Just note how many objects moving into how many programs there are and consider the load of having to manage that when something goes wrong, or you have to re-do it because some data changed, or you want to try new parameters. Then think about doing it under time pressure because a review deadline is pending.
 
 And those of you who do some HPC but think, well my analysis isn't that complex, I challenge you to draw it out in this way first of all. The complexity will be greater than you think. And also, its probably not that complicated - yet. All projects are subject to function creep. 
 
-Workflow managers are the tool created to solve the problem of workflows. 
+Workflow managers are the tool created to solve the problem of workflows, these work for any project, they'll run on your laptop, but really their great strength is for managing work with an HPC component, so this first bit is for those working on HPC.
 :::
 
 ## Why bother with workflow managers?
@@ -350,7 +353,7 @@ Workflow managers are the tool created to solve the problem of workflows.
   - Iterative construction  
 
 ::: {.notes}
-Workflow managers address each of the vulnerability points that can lead to bad reporting and poor productivity and useability. They create a complete record of what was done by describing the whole pipeline from start to finish. Using variables and data structures means you don't have to slavishly create the links for each file, you can declare the patterns and it will work it out. It can restart any bits of the workflow that failed very easily, without the headache of management this normally takes.  Also it can grow as your work does, you don't need to know the end of the analysis, you can add steps as you go. There are a few workflow managers, but the one I recommend is Snakemake. 
+Workflow managers address  the vulnerability points that can lead to bad reporting and poor productivity and useability. They create a complete record of what was done by describing the whole pipeline from start to finish. Using variables and data structures means you don't have to slavishly create the links for each file, you can declare the patterns and it will work it out. It can restart any bits of the workflow that failed very easily, without the headache of management this normally takes.  Also it can grow as your work does, you don't need to know the end of the analysis, you can add steps as you go. There are a few workflow managers, but the one I recommend is Snakemake.
 
 :::
 
@@ -408,6 +411,9 @@ rule call_variants:
 And rules link up to each other logically through the matching input and output. Here the call_variant input matches the output of the align step. So snakemake knows the dependency and calls the jobs in order.
 
 And the rules can include more information for things like job or tool parameters that can be specified individually by rule. 
+
+These features mean that snakemake becomes an excellent record of what you actually did in a way that bunging commands into the command line can't be.
+
 :::
 
 ## Workflow visualization
@@ -436,7 +442,7 @@ Snakemake can visualize the workflow as a directed acyclic graph (DAG), making i
 
 
 ::: {.notes}
-The major productivity boost comes from this automatic dependency detection. It ensures that if a researcher changes alignment parameters, Snakemake will know to rerun both the alignment AND the variant calling. This is crucial for reproducibility because it ensures the complete chain of analysis is done and that it is properly documented and executed. It's this clear dependency trail that makes it useful as a productivity tool and as a documentation tool.
+The major productivity boost comes from all this automatic dependency detection. It ensures that if a researcher changes alignment parameters, Snakemake will know to rerun both the alignment AND the variant calling. This is crucial for reproducibility because it ensures the complete chain of analysis is done and that it is properly documented and executed. It's this clear dependency trail that makes it useful as a productivity tool and as a documentation tool.
 
 :::
 
@@ -451,7 +457,7 @@ The major productivity boost comes from this automatic dependency detection. It 
 ```
 
 ::: {.notes}
-Snakemake can be configured to track everything about an analysis. The conda directive ensures software versions are fixed and documented. It makes using containers with known software versions easy too
+Snakemake can be configured to track everything about a workflow. Reproducibility needs us to be explicit about software versions. The conda directive ensures software versions can be fixed and documented. It makes using containers with known software versions easy too
 :::
 
 ## Modularity for complex workflows
@@ -488,7 +494,8 @@ So snakemake is good for you, your lab and your reputation, and I advise you to 
 *maybe not Southern blots
 
 ::: {.notes}
-Snakemake deals with bigger workflows, the big picture. I think of it as being involved in doing the heavy lifting of research because often the HPC side of work is a bit more like data generation than data analysis. Because what these pipelines reduce to is a file or set of files of numbers that are the bits that need to be interpreted or analysed closely by a human researcher.
+
+I usually think of snakemake as being involved in doing the heavy lifting of research because often the HPC side of work is a bit more like data generation than data analysis. Because what these pipelines reduce to is a file or set of files of numbers that are the bits that need to be interpreted or analysed closely by a human researcher.
 
 From here things are just the same as any lab analysis where you've generated data and need to work on it. Despite the hardware you've just thrown at it, that's where the science begins. And of course that bit needs to have data connected to outputs and the workflow of that intellectual bit needs to be recorded as well. 
 
@@ -662,70 +669,11 @@ And the time and productivity related concerns are fair too, but experience will
 
 How big is the barrier to using these if you don't code at all. Not very any more. AIs are excellent natural language to code translators, so you can make use of them. And it's not cheating because you're going to present the whole code and because you're going to use it for plots and summaries you can sanity check the code through those visual outputs. With a little knowledge you can take it further. Note that the AI won't be doing the analysis, it'll just be translating your analysis given verbally into a piece of code. Which, frankly is all that I'd do if you came to me and asked me to write the code for you.
 
-Let's look at a few tips on how to do this well.
+There are lots of tips and tricks on how to use AI better for this sort of thing on the bioinformatics website
 
 :::
 
-## Example prompt to AI assistant 
 
-````
-"I have an Excel file with gene expression data from control and 
-treatment groups. Column A has gene IDs, columns B-D are control 
-replicate measurement, E-G are treatment replicate measurements. 
-All replicates are independent biological replicates
-
-I've pasted the first few rows and headers. 
-
-Help me write R code to put into a document in `analysis/0001_explore.Rmd`. The R code must:
-
-  1. Import this file:  `data/quant_pcr.xlsx`
-  2. Calculate mean and Standard Deviation for each group
-  3. Perform a two-sample unpaired t-test of treatment vs control on all groups
-  4. Record the p-value for each group
-  5. Create a volcano plot for each group
-  
-Volcano Plots - are a dot plot based representation of data with the log of the p-value on the y-axis and the log of the ratio of expression values on the x-axis. 
-````
-
-::: {.notes}
-
-Here we have a setup prompt for a new AI session for generating a plot. Its really important to set the boundaries and expectations for your interaction to get these to work well.
-
-Treat your AI like a new very patient undergrad and give it as much information as it needs. 
-
-Here you can see I start off clearly explaining the data and what I want in quite detailed terms. It won't just get it, and being explicit about what you want will help you design your analysis properly. The text can also be recycled into the document you're writing as it's what you plan to do.
-:::
-
-## Example prompt to AI assistant
-
-````
-ALWAYS:
-  - Go step by step, I need to check this in my R markdown slowly
-  - Wait for me to ask you to proceed to the next step
-  - Use `ggplot` and `tidyverse` code over others
-  - Be brief and answer only the question asked - it is not helpful to make many suggestions.
-  - Address me as sir. 
-NEVER:
-  - Suggest to install packages beyond these and base until explicitly asked
-  - Suggest any statistical tests unless explicitly instructed
-  - Write the whole document, just the next code section - I will be writing more in my Rmarkdown than you will see
-  - Tell me Im right or that that's a great suggestion
-````
-
-::: {.notes}
-Then I tell it how I expect it to act. These things have a tendency to run away and give you far more than is ever useful, so you should reign it in with your expectations. A lot of them allow you to upload a file of this sort of stuff so it's always got the basic instructions. 
-
-Note again that it won't get what you want from it unless you are very explicit, so be controlling. I also restrict it as to what packages it can use, otherwise I end up installing all sorts of stuff that's no good. 
-
-I've also never seen good statistical test suggestions, so don't let it make those
-
-- remember you're responsible for the intellectual direction, it's just there to turn them into code, so don't let it think for you.
-
-But with something like that you can start to iterate on the code you need for your analysis and plot. 
-
-And I think that's something every scientist can do. Literate computation with Generative AI is a very powerful data analysis tool. 
-
-:::
 
 
 # Summary
@@ -760,9 +708,13 @@ Summarised these are the core tools you'll need to be using to keep on top of th
 Represent the level of connection the reviewer can see between the raw data and the work
 
 :::{.notes}
+So now how does all this connectivity feed into our integrity stuff?
+
 At some point someone in this room is going to get their work reviewed at 3:3:3 and if it's bioinformatics and I'm not directly involved already, I'll be reviewing it using this scheme.
 
-It's called the Evidence Chain Scale and it is all about the connection between the raw data and the output. It isn't about whether I think the analysis is right or wrong, that's a different issue, just about whether someone could hide something or could be unfairly accused. 
+It's called the Evidence Chain Scale and it is all about the connection between the raw data and the output. It isn't about whether I think the analysis is right or wrong, that's a different issue, just about whether someone could hide something or could be unfairly accused.
+
+The tools I've shown you help you show explicitly what you did with what. Which is how you get to a fully connected score.
 :::
 
 ## What should a line-manager see
@@ -790,7 +742,7 @@ It's called the Evidence Chain Scale and it is all about the connection between 
 ::: {.notes}
 Many of us have to line-manage these sorts of projects, even if its just for a summer student, so when its your responsiblity to make sure someone is adhering to best practice, what should we expect to see. 
 
-We'd have the basic project structure, with minimally an `analysis` folder in which we can see the literate compute documents, code and text in them, I ask to see these for all analyses, not power points of highlights.
+We'd have the basic project structure, with minimally an `analysis` folder in which we can see the literate compute documents, code and text in them, I ask to see these for all analyses, not power points of summarised highlights.
 
 You don't need to read the code line for line but the written part of the document should make sense about the analysis. The files should have chronological ordering, as they're more like a lab book entry frozen in time than a finished figure. 
 
@@ -822,7 +774,7 @@ We've already started holding training workshops and drop ins for snakemake and 
 
 We always have one-on-one so if you need to drop by and ask when you get stuck that's great. 
 
-We also have a lot of documentation on our bionformatics blog that you can access at anytime. Our normal data science courses are great primers too, for learning what you need to know as background for talking to AIs.
+We also have a lot of documentation on our bioinformatics blog that you can access at anytime. Our normal data science courses are great primers too, for learning what you need to know as background for talking to AIs.
 :::
 
 
